@@ -1,0 +1,616 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --navy: #2c3e50;
+  --light-blue: #3498db;
+  --white: #ffffff;
+  --dark-gray: #333333;
+  --muted-gray: #f5f6fa;
+  --accent-green: #2ecc71;
+  --accent-orange: #e67e22;
+  --border-color: rgba(44, 62, 80, 0.2);
+  --shadow: 0 20px 40px rgba(44, 62, 80, 0.15);
+  --transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Open Sans', system-ui, sans-serif;
+  background: linear-gradient(135deg, rgba(44, 62, 80, 0.05), rgba(52, 152, 219, 0.05));
+  color: var(--dark-gray);
+}
+
+button {
+  font-family: inherit;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.sidebar {
+  width: min(360px, 100%);
+  background: var(--navy);
+  color: var(--white);
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0;
+  font-size: 1.85rem;
+}
+
+.sidebar-subtitle {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+}
+
+.section-nav {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.section-nav button {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: var(--transition);
+}
+
+.section-nav button:hover,
+.section-nav button:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+
+.section-nav button.active {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.section-progress {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.section-nav button.active .section-progress {
+  background: rgba(44, 62, 80, 0.08);
+  color: var(--navy);
+}
+
+.share-panel {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.share-panel button {
+  background: var(--light-blue);
+  border: none;
+  padding: 0.9rem 1.2rem;
+  border-radius: 12px;
+  color: var(--white);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(52, 152, 219, 0.25);
+  transition: var(--transition);
+}
+
+.share-panel button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(52, 152, 219, 0.35);
+}
+
+.share-message {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+.main-content {
+  flex: 1;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.section-header {
+  background: var(--white);
+  border-left: 6px solid var(--light-blue);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.section-header h2 {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0 0 0.75rem 0;
+  font-size: clamp(1.8rem, 2.5vw, 2.3rem);
+  color: var(--navy);
+}
+
+.section-header p {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(51, 51, 51, 0.76);
+  max-width: 60ch;
+}
+
+.progress-panel {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.progress-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.progress-summary h4 {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  color: var(--navy);
+}
+
+.progress-percentage {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--light-blue);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.progress-details {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.progress-bar {
+  height: 12px;
+  background: rgba(44, 62, 80, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--light-blue), #5dade2);
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.tab-navigation {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.tab-navigation button {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 0.8rem 1.1rem;
+  font-weight: 600;
+  color: var(--navy);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.tab-navigation button.active {
+  background: var(--light-blue);
+  color: var(--white);
+  border-color: transparent;
+  box-shadow: 0 15px 25px rgba(52, 152, 219, 0.25);
+}
+
+.tab-navigation button:hover {
+  transform: translateY(-1px);
+}
+
+.tab-panel {
+  background: var(--white);
+  border-radius: 20px;
+  padding: clamp(1.5rem, 2.5vw, 2.5rem);
+  box-shadow: var(--shadow);
+  min-height: 420px;
+}
+
+.tab-content {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.concepts-actions,
+.glossary-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.concepts-actions button,
+.glossary-actions button {
+  background: var(--light-blue);
+  color: var(--white);
+  border: none;
+  padding: 0.75rem 1.1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.concepts-actions button.completed,
+.glossary-actions button.completed {
+  background: var(--accent-green);
+}
+
+.concepts-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.concept-card {
+  background: var(--muted-gray);
+  border-radius: 18px;
+  padding: 1.5rem;
+  border: 1px solid rgba(44, 62, 80, 0.1);
+  display: grid;
+  gap: 0.6rem;
+}
+
+.concept-card h3 {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--navy);
+}
+
+.concept-card p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.quiz-tab {
+  gap: 2rem;
+}
+
+.quiz-question {
+  border: 1px solid rgba(44, 62, 80, 0.1);
+  border-radius: 16px;
+  padding: 1.5rem;
+  background: var(--muted-gray);
+  transition: var(--transition);
+}
+
+.quiz-question.correct {
+  border-color: rgba(46, 204, 113, 0.4);
+}
+
+.quiz-question.incorrect {
+  border-color: rgba(230, 126, 34, 0.4);
+}
+
+.quiz-question header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.question-index {
+  font-weight: 600;
+  color: var(--light-blue);
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.quiz-options button {
+  background: var(--white);
+  border: 1px solid rgba(44, 62, 80, 0.1);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--dark-gray);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.quiz-options button.selected,
+.quiz-options button:hover {
+  border-color: var(--light-blue);
+  color: var(--light-blue);
+  box-shadow: 0 10px 18px rgba(52, 152, 219, 0.15);
+}
+
+.quiz-open {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.quiz-open textarea {
+  min-height: 120px;
+  border-radius: 12px;
+  border: 1px solid rgba(44, 62, 80, 0.2);
+  padding: 0.9rem;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.quiz-open textarea:focus {
+  border-color: var(--light-blue);
+  outline: none;
+}
+
+.quiz-open button {
+  justify-self: flex-start;
+  background: var(--light-blue);
+  color: var(--white);
+  border: none;
+  padding: 0.7rem 1.1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.quiz-feedback {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgba(44, 62, 80, 0.1);
+}
+
+.flashcards-tab {
+  justify-items: center;
+  text-align: center;
+}
+
+.flashcard-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.flashcard-controls button {
+  background: var(--light-blue);
+  border: none;
+  color: var(--white);
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.flashcard-controls button:hover {
+  background: #2c7bb2;
+}
+
+.flashcard {
+  width: min(420px, 90%);
+  aspect-ratio: 3 / 2;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+  cursor: pointer;
+}
+
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  padding: 1.8rem;
+  background: var(--muted-gray);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(44, 62, 80, 0.1);
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+.flashcard h4 {
+  margin: 0 0 0.75rem;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--navy);
+}
+
+.flashcard-hint {
+  margin: 0;
+  color: rgba(51, 51, 51, 0.7);
+}
+
+.games-tab {
+  gap: 2rem;
+}
+
+.game-card {
+  border: 1px solid rgba(44, 62, 80, 0.12);
+  border-radius: 18px;
+  padding: 1.5rem;
+  background: var(--muted-gray);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.game-card h3 {
+  margin: 0 0 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--navy);
+}
+
+.game-challenge {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 1.1rem;
+  border: 1px solid rgba(44, 62, 80, 0.1);
+  transition: var(--transition);
+}
+
+.game-challenge.correct {
+  border-color: rgba(46, 204, 113, 0.45);
+}
+
+.challenge-prompt {
+  margin: 0 0 0.8rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--dark-gray);
+}
+
+.challenge-options {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.challenge-options button {
+  background: rgba(44, 62, 80, 0.05);
+  border: none;
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--dark-gray);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.challenge-options button.selected {
+  background: rgba(52, 152, 219, 0.2);
+  color: var(--light-blue);
+}
+
+.challenge-feedback {
+  margin-top: 0.7rem;
+  background: rgba(52, 152, 219, 0.08);
+  border-radius: 12px;
+  padding: 0.75rem;
+  border: 1px solid rgba(52, 152, 219, 0.25);
+}
+
+.glossary-tab dl {
+  display: grid;
+  gap: 1rem;
+}
+
+.glossary-item {
+  background: var(--muted-gray);
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  border: 1px solid rgba(44, 62, 80, 0.1);
+}
+
+.glossary-item dt {
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--navy);
+}
+
+.glossary-item dd {
+  margin: 0.4rem 0 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: relative;
+    height: auto;
+    width: 100%;
+    border-radius: 0 0 30px 30px;
+  }
+
+  .main-content {
+    padding: 2rem 1.5rem 4rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .sidebar {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .tab-navigation {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .tab-panel {
+    padding: 1.5rem;
+  }
+
+  .concept-card {
+    padding: 1.2rem;
+  }
+
+  .quiz-question {
+    padding: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .flashcard {
+    width: 100%;
+  }
+
+  .flashcard-controls {
+    flex-direction: column;
+  }
+
+  .progress-summary {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+}
